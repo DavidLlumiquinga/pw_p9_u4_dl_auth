@@ -17,36 +17,22 @@ import uce.edu.web.auth.entities.Usuario;
 import uce.edu.web.auth.services.AuthService;
 import uce.edu.web.auth.interfaces.TokenResponse;
 
-@Path("/auth")
+@Path("/token")
 public class AuthResource {
 
     @Inject
-    AuthService authService;
+    private AuthService authService;
 
     @GET
-    @Path("/token")
-    @Produces(MediaType.APPLICATION_JSON)
-    public TokenResponse token(@QueryParam("username") String username, @QueryParam("password") String password) {
-        if (username == null || password == null) {
-            throw new WebApplicationException("Username y password requeridos", 400);
-        }
-
-        Usuario authenticatedUser = authService.authenticate(username, password);
-        if (authenticatedUser != null) {
-            String issuer = "matricula-auth";
-            long ttl = 3600;
-            Instant now = Instant.now();
-            Instant exp = now.plusSeconds(ttl);
-            String jwt = Jwt.issuer(issuer)
-                    .subject(username)
-                    .groups(Set.of(authenticatedUser.rol))
-                    .issuedAt(now)
-                    .expiresAt(exp)
-                    .sign();
-            TokenResponse response = new TokenResponse(jwt, exp.getEpochSecond(), authenticatedUser.rol);
-            return response;
-        } else {
-            throw new WebApplicationException("Credenciales inválidas", 401);
+    public Response login(@QueryParam("user") String user, 
+                          @QueryParam("password") String password) {
+        try {
+            TokenResponse token = authService.authenticate(user, password);
+            return Response.ok(token).build();
+        } catch (Exception e) {
+            return Response.status(Response.Status.UNAUTHORIZED)
+                    .entity("Credenciales inválidas")
+                    .build();
         }
     }
 }

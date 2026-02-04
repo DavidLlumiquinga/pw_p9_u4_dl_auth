@@ -1,1 +1,0 @@
-INSERT INTO usuario (id, username, password, rol) VALUES (1, 'erick', '123', 'user');

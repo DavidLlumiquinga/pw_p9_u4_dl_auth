@@ -1,7 +1,17 @@
 package uce.edu.web.auth.interfaces;
 
-import io.quarkus.runtime.annotations.RegisterForReflection;
 
-@RegisterForReflection
-public record TokenResponse(String accessToken, long expiresAt, String role) {
+
+public class TokenResponse {
+    public String accessToken;
+    public long expiresAt;
+    public String role;
+
+    public TokenResponse() {}
+    
+    public TokenResponse(String accessToken, long expiresAt, String role) {
+        this.accessToken = accessToken;
+        this.expiresAt = expiresAt;
+        this.role = role;
+    }
 }

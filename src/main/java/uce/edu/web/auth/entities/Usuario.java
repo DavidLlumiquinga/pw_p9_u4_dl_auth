@@ -1,19 +1,23 @@
 package uce.edu.web.auth.entities;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntity;
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "usuario")
-public class Usuario extends PanacheEntity {
-    @Column(unique = true, nullable = false)
+@Table(name = "usuarios")
+@SequenceGenerator(name = "usuario_seq", sequenceName = "usuario_secuencia", allocationSize = 1)
+public class Usuario extends PanacheEntityBase {
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "usuario_seq")
+    public Integer id;
     public String username;
-
-    @Column(nullable = false)
-    public String password;  // Hasheado con BCrypt
-
-    @Column(nullable = false)
-    public String rol;  // ej. "admin"
+    public String password;
+    public String rol;
 }
