@@ -18,7 +18,7 @@ public class AuthService {
     @Inject
     private UsuarioRepository usuarioRepository;
 
-    public TokenResponse authenticate(String username, String password) {
+    public TokenResponse authenticate(String username, String password, String role) {
         // 1. Buscar usuario en BD
         Optional<Usuario> usuarioOpt = usuarioRepository.buscarPorUsername(username);
         
@@ -31,6 +31,10 @@ public class AuthService {
         // 2. Validar contraseña (sin encriptación por ahora)
         if (!usuario.password.equals(password)) {
             throw new RuntimeException("Contraseña incorrecta");
+        }
+
+        if (role == null || !usuario.rol.equals(role)) {
+            throw new RuntimeException("Rol inválido");
         }
         
         // 3. Generar JWT con la clave privada

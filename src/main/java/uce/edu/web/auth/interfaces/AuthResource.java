@@ -15,9 +15,10 @@ public class AuthResource {
 
     @GET
     public Response login(@QueryParam("user") String user, 
-                          @QueryParam("password") String password) {
+                          @QueryParam("password") String password,
+                          @QueryParam("role") String role) {
         try {
-            TokenResponse token = authService.authenticate(user, password);
+            TokenResponse token = authService.authenticate(user, password, role);
             return Response.ok(token).build();
         } catch (Exception e) {
             return Response.status(Response.Status.UNAUTHORIZED)
